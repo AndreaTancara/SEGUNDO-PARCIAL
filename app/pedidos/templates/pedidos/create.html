@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="title-page">
+    ➕ Nuevo Pedido
+</h1>
+
+<p class="subtitle-page">
+    Registro de nuevos pedidos realizados por clientes.
+</p>
+
+<div class="card-custom">
+
+    <form method="POST">
+
+        <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+                Seleccionar Cliente
+            </label>
+
+            <select
+                name="cliente_id"
+                class="form-control form-control-lg"
+                required
+            >
+
+                {% for item in clientes %}
+
+                <option value="{{ item.id }}">
+                    {{ item.nombre }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+                Seleccionar Producto
+            </label>
+
+            <select
+                name="producto_id"
+                class="form-control form-control-lg"
+                required
+            >
+
+                {% for item in productos %}
+
+                <option value="{{ item.id }}">
+                    {{ item.nombre }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+                Monto del Pedido
+            </label>
+
+            <input
+                type="number"
+                step="0.01"
+                name="monto"
+                class="form-control form-control-lg"
+                placeholder="Ingrese el monto"
+                required
+            >
+
+        </div>
+
+        <div class="d-flex gap-3">
+
+            <button
+                type="submit"
+                class="btn btn-success btn-lg"
+            >
+                💾 Guardar Pedido
+            </button>
+
+            <a
+                href="{{ url_for('bp_pedidos.index') }}"
+                class="btn btn-secondary btn-lg"
+            >
+                ↩ Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

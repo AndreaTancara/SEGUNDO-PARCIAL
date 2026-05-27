@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="title-page">
+    📦 Gestión de Pedidos
+</h1>
+
+<p class="subtitle-page">
+    Administración de pedidos registrados.
+</p>
+
+<div class="card-custom">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h3>
+            Lista de pedidos
+        </h3>
+
+        <a
+            href="{{ url_for('bp_pedidos.create') }}"
+            class="btn btn-success"
+        >
+            + Nuevo pedido
+        </a>
+
+    </div>
+
+    <table class="table align-middle">
+
+      <thead class="table-dark text-white">
+
+    <tr>
+
+        <th>ID</th>
+
+        <th>Realizado por</th>
+
+        <th>Producto solicitado</th>
+
+        <th>Fecha</th>
+
+        <th>Monto</th>
+
+        <th>Acciones</th>
+
+    </tr>
+
+</thead>
+
+        <tbody>
+
+            {% for item in pedidos %}
+
+            <tr>
+
+                <td>{{ item.id }}</td>
+
+<td>
+    {{ item.cliente.nombre }}
+</td>
+
+<td>
+    {{ item.producto.nombre }}
+</td>
+
+<td>
+    {{ item.fecha }}
+</td>
+
+<td>
+    Bs. {{ item.monto }}
+</td>
+
+                <td>
+
+                    <a
+                        href="{{ url_for('bp_pedidos.edit', id=item.id) }}"
+                        class="btn btn-warning btn-sm"
+                    >
+                        ✏ Editar
+                    </a>
+
+                    <a
+                        href="{{ url_for('bp_pedidos.delete', id=item.id) }}"
+                        class="btn btn-danger btn-sm"
+                    >
+                        🗑 Eliminar
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="6" class="text-center">
+                    No existen pedidos registrados
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
